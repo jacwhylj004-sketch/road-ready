@@ -1,0 +1,1 @@
+{ "name": "Road Ready", "short_name": "Road Ready", "start_url": "./?edition=pc", "scope": "./", "display": "standalone", "background_color": "#f1f4ef", "theme_color": "#00573b", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }] }

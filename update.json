@@ -1,0 +1,138 @@
+{
+    "build":  1,
+    "name":  "1.0",
+    "shell":  1,
+    "notes":  "First version.",
+    "files":  [
+                  {
+                      "path":  "index.html",
+                      "sha256":  "e042cd76babb58a63b6881116195c8fe64706b3a9c4b4c175dc3590854c2711d",
+                      "size":  1330
+                  },
+                  {
+                      "path":  "manifest.webmanifest",
+                      "sha256":  "fd84408150671cecc2635bbc6bbdab3e57b77f532997ea108aacd1f17f0d24a3",
+                      "size":  339
+                  },
+                  {
+                      "path":  "style.css",
+                      "sha256":  "3c81e630f51b25a45a5e6535875aa69793b13ea91a89241159f09a80a75e9f8c",
+                      "size":  30215
+                  },
+                  {
+                      "path":  "sw.js",
+                      "sha256":  "23e561641e583b8ff333f2ecbb1a33dc98f8237459f274839b6e90e1c99a96e1",
+                      "size":  2798
+                  },
+                  {
+                      "path":  "version.json",
+                      "sha256":  "65c99edfe8ed13960d98181aaaa3342c0192391b9668a8d6e7929c8e44e282af",
+                      "size":  93
+                  },
+                  {
+                      "path":  "icons/icon-192.png",
+                      "sha256":  "63091f37b708a726a0780de3a5bf560b8246b05aab0fcf57260263d696e10ba2",
+                      "size":  3172
+                  },
+                  {
+                      "path":  "icons/icon-512.png",
+                      "sha256":  "23766885dd58395d219b62a047d2012357e296b19455b254bee156c56536b04e",
+                      "size":  10423
+                  },
+                  {
+                      "path":  "js/app.js",
+                      "sha256":  "b1b09d51bf1bb860b8cdaa7c763eeac577cd96b31ccf91c63f7652c2e25846fa",
+                      "size":  48231
+                  },
+                  {
+                      "path":  "js/bank-a.js",
+                      "sha256":  "25d9d8a7e6864783e3fe60d32bf29c307d63d97d2cafb24ba23f00f54306d2ac",
+                      "size":  32375
+                  },
+                  {
+                      "path":  "js/bank-b.js",
+                      "sha256":  "96931b4cc6a0d7a8f08df7062bd2c7b91c8dcf82cf4536fcd378bb6f52f8c1cd",
+                      "size":  28844
+                  },
+                  {
+                      "path":  "js/bank-c.js",
+                      "sha256":  "ff7b4bc5405b1299bbbc386c63085571d9b85a5873aae914e48fa315e0d48c9c",
+                      "size":  22757
+                  },
+                  {
+                      "path":  "js/clips-park.js",
+                      "sha256":  "ca2ee725ae7e41c551c6395746e28220a4e149211236facc430a1bbe7aabd3c8",
+                      "size":  11261
+                  },
+                  {
+                      "path":  "js/clips-road.js",
+                      "sha256":  "868e0b39200dc2b22520568c46b4ead1db7c6f9cf927d139de94c038b08e5939",
+                      "size":  33514
+                  },
+                  {
+                      "path":  "js/diagrams.js",
+                      "sha256":  "9c7e140ce3218d0ceb78c6ccabb7bf04b34d2d9b0df8349a63082d7f8e5c2b8e",
+                      "size":  13116
+                  },
+                  {
+                      "path":  "js/film.js",
+                      "sha256":  "ae7a27c70e160bc706a1b3c451659893b23e7c321d5fafe24994a96b309f819d",
+                      "size":  5697
+                  },
+                  {
+                      "path":  "js/gl.js",
+                      "sha256":  "c2677e65308553edaa9480de108af525e6530619327655095343f32489da5579",
+                      "size":  17944
+                  },
+                  {
+                      "path":  "js/hazards.js",
+                      "sha256":  "45f82817562ceeeae958268836c161d01e0b9f996e4f083ddc79d07fc1f09d2d",
+                      "size":  22971
+                  },
+                  {
+                      "path":  "js/lessons.js",
+                      "sha256":  "d943a994f9e3565c1ee4dd818c02b00fc8f0f5c96b2e72adaf33556247ba96ac",
+                      "size":  29725
+                  },
+                  {
+                      "path":  "js/models.js",
+                      "sha256":  "a7ec77a20dbc8672c72841d4b6adfb1e2295a7db25076d9be4e3003a6ed0b943",
+                      "size":  14167
+                  },
+                  {
+                      "path":  "js/path.js",
+                      "sha256":  "e34d9824d79746c0eb07883cd7cdad6cc42b84fca61f90dbe619681217de17b5",
+                      "size":  7178
+                  },
+                  {
+                      "path":  "js/player.js",
+                      "sha256":  "2784a7effec78f6552e951097130e29d67cd95ff0d7bb448bc9449ff5b9df353",
+                      "size":  24040
+                  },
+                  {
+                      "path":  "js/signs.js",
+                      "sha256":  "650f539b989ac4aa4c52477218577d3ac864c724867b556119a8a990d0181ba7",
+                      "size":  24376
+                  },
+                  {
+                      "path":  "js/tests.js",
+                      "sha256":  "ffe2c7792178b2a0472369b0e426341e420cd2363eb6787a9590d461423f5825",
+                      "size":  18161
+                  },
+                  {
+                      "path":  "js/topics.js",
+                      "sha256":  "8204da3fefd792cbeab9b91c0e8846636a859b4025c0b587bef98fc5864277a2",
+                      "size":  17799
+                  },
+                  {
+                      "path":  "js/util.js",
+                      "sha256":  "32f5629337914b65ccb991ed9d4c89155f13077c418ef808135ed5322e523b58",
+                      "size":  9678
+                  },
+                  {
+                      "path":  "js/world.js",
+                      "sha256":  "f6bcc9ae3c3a08cfad8c2ee5ccb347912870559f9b9c4f6f05aa48ed7fb8904c",
+                      "size":  14998
+                  }
+              ]
+}
