@@ -1,8 +1,8 @@
 {
-    "build":  2,
-    "name":  "1.1",
+    "build":  3,
+    "name":  "1.2",
     "shell":  1,
-    "notes":  "Closer to the real tests: over 650 questions, 36 longer hazard clips, a stricter mock theory test, and a mock driving test marked like the real one.",
+    "notes":  "Hazard clips rebuilt to match the real test: no cars driving through each other, more realistic roads and traffic, and the same screen as the exam.",
     "files":  [
                   {
                       "path":  "index.html",
@@ -16,8 +16,8 @@
                   },
                   {
                       "path":  "style.css",
-                      "sha256":  "c86c2aa90e98ba89523a471ff13198d5ded229db5cd326e183b456bef80e8892",
-                      "size":  31272
+                      "sha256":  "44368f5fe6e0403a80e084208709b8441f73e4c7f91e223cebba6e39a8510b9b",
+                      "size":  31792
                   },
                   {
                       "path":  "sw.js",
@@ -26,8 +26,8 @@
                   },
                   {
                       "path":  "version.json",
-                      "sha256":  "c14dca67efca4e9e6d924e60305710181b0c31046316791c1dd8bfde46d0de9d",
-                      "size":  227
+                      "sha256":  "bdb53db92bb3ed275dfc2e0fd9b7211624c3027915452c30524b0d1b0d826e09",
+                      "size":  226
                   },
                   {
                       "path":  "icons/icon-192.png",
@@ -41,8 +41,8 @@
                   },
                   {
                       "path":  "js/app.js",
-                      "sha256":  "e398fc51b26e4a5031cccc57d629f25b1e3545d004539e1ac7429d81db126a9e",
-                      "size":  48238
+                      "sha256":  "f153f37b8234fb57a82d85995b47a55acbd58580be02962b0e0d4bbfedc309bf",
+                      "size":  48311
                   },
                   {
                       "path":  "js/bank-a.js",
@@ -66,13 +66,13 @@
                   },
                   {
                       "path":  "js/clips-park.js",
-                      "sha256":  "ca2ee725ae7e41c551c6395746e28220a4e149211236facc430a1bbe7aabd3c8",
-                      "size":  11261
+                      "sha256":  "e623189aaddb036b39d875c58c9d1103ef3c35c13a2d1c5d324b73ae030ebe0e",
+                      "size":  11343
                   },
                   {
                       "path":  "js/clips-road.js",
-                      "sha256":  "868e0b39200dc2b22520568c46b4ead1db7c6f9cf927d139de94c038b08e5939",
-                      "size":  33514
+                      "sha256":  "afe546806ea91da2af3bd65ebad7f4adc32ddf6e805ee05f57b960f4238aa180",
+                      "size":  33756
                   },
                   {
                       "path":  "js/diagrams.js",
@@ -81,18 +81,18 @@
                   },
                   {
                       "path":  "js/film.js",
-                      "sha256":  "01c49f7e81f8ef8b3373d9851ddc6078ed7250ad0c5e4eecddcd430287e5f6be",
-                      "size":  5697
+                      "sha256":  "f773732b282cdd9d5bb191d75a6c03bc6cae96722e5f5fd45f78a934b65a4c80",
+                      "size":  5679
                   },
                   {
                       "path":  "js/gl.js",
-                      "sha256":  "c2677e65308553edaa9480de108af525e6530619327655095343f32489da5579",
-                      "size":  17944
+                      "sha256":  "0df7c42c149b72aee7845cea709fbaad0a04bc46b283ab85493f84be4805b963",
+                      "size":  19097
                   },
                   {
                       "path":  "js/hazards.js",
-                      "sha256":  "561c1ece5bf2203cedb8b2983b19195d036a46c6ee2adc3cbc5b700d801402b1",
-                      "size":  32006
+                      "sha256":  "8b0be1a4949be06b640d2b6f8904c9f35617790f3c8ef9f74e99cb8b114d1ae1",
+                      "size":  41710
                   },
                   {
                       "path":  "js/lessons.js",
@@ -101,8 +101,8 @@
                   },
                   {
                       "path":  "js/models.js",
-                      "sha256":  "a7ec77a20dbc8672c72841d4b6adfb1e2295a7db25076d9be4e3003a6ed0b943",
-                      "size":  14167
+                      "sha256":  "900186432a2a5eafaf50ea25cf6990920a8ea8fa6d51781c1a310d0e7e2b686c",
+                      "size":  17461
                   },
                   {
                       "path":  "js/path.js",
@@ -111,8 +111,8 @@
                   },
                   {
                       "path":  "js/player.js",
-                      "sha256":  "6da9478471531fa4cb84d28903af715b910fa88abd301dcd7758c6803196499d",
-                      "size":  24057
+                      "sha256":  "51e0f124d6a2e04e457864ae9d1fa35087a6ff710d92f5e49e466e953ab3e3f6",
+                      "size":  25924
                   },
                   {
                       "path":  "js/practical.js",
@@ -126,8 +126,8 @@
                   },
                   {
                       "path":  "js/tests.js",
-                      "sha256":  "74d0255dfbf05b545eedc5d1a073b8963a7f84e3d3452839c6c62a3d59e347ef",
-                      "size":  23097
+                      "sha256":  "a85449ffc1ca59d47b6b110eaa92a6649c698f37ff84c32739545b8e757e354a",
+                      "size":  23461
                   },
                   {
                       "path":  "js/topics.js",
@@ -141,8 +141,8 @@
                   },
                   {
                       "path":  "js/world.js",
-                      "sha256":  "f6bcc9ae3c3a08cfad8c2ee5ccb347912870559f9b9c4f6f05aa48ed7fb8904c",
-                      "size":  14998
+                      "sha256":  "a5d0a5bac18a9db97b4068df832c426e312bf20f82765463f288ef1cc6e0ea9e",
+                      "size":  18070
                   }
               ]
 }

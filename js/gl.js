@@ -32,7 +32,7 @@ const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / 
 const rgb = h => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
 
 // Surface kinds, read by the shader.
-const MAT = { plain: 0, asphalt: 1, grass: 2, brick: 3, glass: 4, glow: 5, leaf: 6, slab: 7, brake: 10, left: 11, right: 12, head: 13, rev: 14, paint: 15, skin2: 16 };
+const MAT = { plain: 0, asphalt: 1, grass: 2, brick: 3, glass: 4, glow: 5, leaf: 6, slab: 7, tile: 8, tree: 9, brake: 10, left: 11, right: 12, head: 13, rev: 14, paint: 15, skin2: 16 };
 
 // Collects triangles. Colours are "#rrggbb".
 class Geo {
@@ -85,41 +85,44 @@ void main(){ vec4 w = uM*vec4(p,1.); vP = w.xyz; vN = mat3(uM)*n; vC = c.rgb; vT
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vP, vN, vC; in vec4 vS; flat in int vT; out vec4 o;
-uniform vec3 uEye, uDir, uFogC, uPaint, uLampP, uLampD; uniform float uFog, uNight, uWet, uL[5]; uniform sampler2DShadow uShadow;
+uniform vec3 uEye, uDir, uFogC, uPaint, uLampP, uLampD; uniform float uFog, uNight, uWet, uCloud, uSat, uL[5]; uniform sampler2DShadow uShadow;
 float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float ns(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
 void main(){
-  vec3 N = normalize(vN), V = normalize(uEye-vP), c = vC; if (dot(N,V) < 0.) N = -N;
+  vec3 N = normalize(vN), V = normalize(uEye-vP), c = vC; if (vT==9 && ns(vP.xy*8.+vP.zz*vec2(6.3,-4.1)) > abs(dot(N,V))*1.7+.12) discard; if (dot(N,V) < 0.) N = -N;
   float far = length(uEye-vP), glow = 0., near = clamp(1.-far/45.,0.,1.);
   if (vT==1) { c *= .93 + .10*ns(vP.xy*.35) + near*.10*(h(floor(vP.xy*28.))-.5); c *= 1.-uWet*.35; }
   else if (vT==2) { c *= .82 + .22*ns(vP.xy*.4) + .16*ns(vP.xy*2.7)+ near*.14*(h(floor(vP.xy*9.))-.5); }
   else if (vT==3) { vec2 u = vec2(abs(N.x)>abs(N.y) ? vP.y : vP.x, vP.z)*vec2(4.4,13.); u.x += .5*mod(floor(u.y),2.); vec2 f = fract(u); float j = step(.05,f.x)*step(.12,f.y); c = mix(c, mix(c*1.28, c*(.9+.2*h(floor(u))), j), clamp(1.-far/60.,0.,1.)); }
-  else if (vT==6) { c *= .78 + .4*ns(vP.xy*3.+vP.z*2.); }
+  else if (vT==6) { vec2 q = vP.xy+vP.zz*vec2(.83,-.61); c *= .62 + .35*ns(q*3.) + .35*mix(.5,ns(q*14.),clamp(1.-far/50.,0.,1.)); }
+  else if (vT==9) { vec2 q = vP.xy+vP.zz*vec2(.83,-.61); float k = mix(.5, ns(q*9.)*.55+ns(q*21.)*.45, clamp(1.-far/90.,0.,1.)); c *= .5 + .55*k + .3*ns(q*2.3) + .12*N.z; }
+  else if (vT==8) { vec2 u = vec2(abs(N.x)>abs(N.y) ? vP.y : vP.x, vP.z)*vec2(3.2,4.2); u.x += .5*mod(floor(u.y),2.); c *= mix(1., (.78+.22*smoothstep(0.,.35,fract(u.y)))*(.88+.24*h(floor(u))), clamp(1.-far/90.,0.,1.)); }
   else if (vT==7) { vec2 f = fract(vP.xy/.9); c *= mix(1., .88+.12*step(.03,f.x)*step(.03,f.y), clamp(1.-far/30.,0.,1.)); c *= .96+.06*ns(vP.xy); }
-  else if (vT==15 ) c = uPaint; else if (vT==16) c = uPaint*.62;
+  else if (vT==15 ) c = uPaint; else if (vT==16) c = uPaint*.8;
   else if (vT==5) glow = 1.;
   else if (vT>=10 && vT<=14) { glow = uL[vT-10]; c = mix(c*.55, vT==10?vec3(1.,.12,.08): vT==13||vT==14?vec3(1.,.98,.9):vec3(1.,.62,.05), glow); }
   vec3 s = vS.xyz/vS.w*.5+.5; float sh = 1.;
   if (s.x>0. && s.x<1. && s.y>0. && s.y<1. && s.z<1.) { sh = 0.; float e = 1./2048.; for (int i=0;i<4;i++) sh += texture(uShadow, vec3(s.xy+e*vec2(i%2==0?-.7:.7, i<2?-.7:.7), s.z-.0012)); sh *= .25; }
   float d = max(dot(N,uDir),0.)*mix(1.,sh,1.-uWet*.6);
-  vec3 sky = mix(vec3(.56,.62,.70), vec3(.40,.38,.35), .5-.5*N.z), lit = c*(sky*.95 + vec3(1.,.95,.86)*d*(.78-.35*uWet));
+  vec3 sky = mix(mix(vec3(.56,.62,.70),vec3(.62,.63,.65),uCloud), vec3(.40,.38,.35), .5-.5*N.z), lit = c*(sky*(.95+.18*uCloud) + vec3(1.,.95+.03*uCloud,.86+.1*uCloud)*d*(.78-.35*max(uWet,uCloud*.9)));
   if (vT==4) { vec3 R = reflect(-V,N); float k = .12+.6*pow(1.-max(dot(N,V),0.),3.); lit = mix(lit, mix(vec3(.5,.55,.6),vec3(.75,.85,.95),clamp(R.z*1.4,0.,1.)), k); }
   if (vT==15) { vec3 H = normalize(V+uDir); lit += .35*pow(max(dot(N,H),0.),40.)*sh + .10*pow(1.-max(dot(N,V),0.),3.); }
+  if (uWet>0. && (vT==1||vT==7) && uNight<.5) { float k = pow(1.-max(dot(N,V),0.),4.)*(.55+.35*ns(vP.xy*.22)); lit = mix(lit, uFogC*(.9+.1*ns(vP.xy*1.7)), uWet*k*.75); }
   if (uNight>0.) {
     vec3 q = vP-uLampP; float r = length(q), a = dot(q/r,uLampD); float beam = smoothstep(.86,.985,a)*clamp(1.-r/58.,0.,1.)*1.5;
     lit = mix(lit, c*(vec3(.10,.12,.18) + vec3(1.,.95,.8)*beam*(.35+.65*max(dot(N,-q/r),.25))), uNight);
   }
-  lit = mix(lit, c, glow); float f = 1.-exp(-pow(far*uFog,1.6)); o = vec4(mix(lit, uFogC, f*(1.-glow*.5)), 1.);
+  lit = mix(lit, c, glow); float f = 1.-exp(-pow(far*uFog,1.6)); lit = mix(lit, uFogC, f*(1.-glow*.5)); o = vec4(mix(vec3(dot(lit,vec3(.3,.59,.11))), lit, mix(uSat,1.,glow)), 1.);
 }`;
 const SKY_VS = `#version 300 es
 void main(){ vec2 p = vec2(gl_VertexID==1?3.:-1., gl_VertexID==2?3.:-1.); gl_Position = vec4(p,1.,1.); }`;
 const SKY_FS = `#version 300 es
-precision highp float; out vec4 o; uniform mat4 uInv; uniform vec4 uBox; uniform vec3 uFogC, uDir; uniform float uNight, uWet;
+precision highp float; out vec4 o; uniform mat4 uInv; uniform vec4 uBox; uniform vec3 uFogC, uDir; uniform float uNight, uWet, uCloud;
 float h(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
 float ns(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
 void main(){ vec2 q = (gl_FragCoord.xy-uBox.xy)/uBox.zw*2.-1.; vec4 a = uInv*vec4(q,-1.,1.), b = uInv*vec4(q,1.,1.); vec3 d = normalize(b.xyz/b.w-a.xyz/a.w);
-  float z = max(d.z,0.); vec3 c = mix(uFogC, vec3(.30,.52,.80), pow(clamp(z*1.5,0.,1.),.55));
-  vec2 u = d.xy/(z+.12)*1.3; float k = ns(u)*.55+ns(u*2.1)*.28+ns(u*4.3)*.17; c = mix(c, vec3(.97), smoothstep(.48,.78,k)*smoothstep(.02,.25,z)*.85);
+  float z = max(d.z,0.); vec3 c = mix(uFogC, mix(vec3(.30,.52,.80), vec3(.60,.66,.72), uCloud*.9), pow(clamp(z*1.5,0.,1.),.55));
+  vec2 u = d.xy/(z+.12)*1.3; float k = ns(u)*.55+ns(u*2.1)*.28+ns(u*4.3)*.17; float e = mix(.48,.2,uCloud); c = mix(c, mix(vec3(.97), mix(vec3(.95),vec3(.70,.73,.77),ns(u*1.6+4.)*.7+k*.3), uCloud), smoothstep(e,e+.3,k)*smoothstep(.02,.25,z)*.9);
   c = mix(c, uFogC*(1.-.12*k), uWet); c = mix(c, mix(uFogC, vec3(.015,.022,.05), pow(z,.4)) + step(.9985,h(floor(d.xy/(z+.3)*260.)))*step(.1,z)*.7, uNight); o = vec4(c,1.); }`;
 
 class Renderer {
@@ -170,10 +173,10 @@ class Renderer {
       const [x, y, w, h] = v.box.map(Math.round), b = H - y - h; gl.viewport(x, b, w, h); gl.scissor(x, b, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
       const vp = M4.mul(v.proj, v.view);
       gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.useProgram(this.sky.p); let u = this.sky.u;
-      gl.uniformMatrix4fv(u.uInv, false, M4.inv(vp)); gl.uniform4f(u.uBox, x, b, w, h); gl.uniform3fv(u.uFogC, fogC); gl.uniform1f(u.uNight, env.night || 0); gl.uniform1f(u.uWet, env.wet || 0); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniformMatrix4fv(u.uInv, false, M4.inv(vp)); gl.uniform4f(u.uBox, x, b, w, h); gl.uniform3fv(u.uFogC, fogC); gl.uniform1f(u.uNight, env.night || 0); gl.uniform1f(u.uWet, env.wet || 0); gl.uniform1f(u.uCloud, env.cloud || 0); gl.bindVertexArray(this.empty); gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.useProgram(this.main.p); u = this.main.u; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.uniform1i(u.uShadow, 0);
       gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix4fv(u.uSun, false, sunVP); gl.uniform3fv(u.uEye, v.eye); gl.uniform3fv(u.uDir, sun); gl.uniform3fv(u.uFogC, fogC);
-      gl.uniform1f(u.uFog, v.flat ? 0 : (env.fog || .0035)); gl.uniform1f(u.uNight, env.night || 0); gl.uniform1f(u.uWet, env.wet || 0); gl.uniform3fv(u.uLampP, lamp.p); gl.uniform3fv(u.uLampD, lamp.d);
+      gl.uniform1f(u.uFog, v.flat ? 0 : (env.fog || .0035)); gl.uniform1f(u.uNight, env.night || 0); gl.uniform1f(u.uWet, env.wet || 0); gl.uniform1f(u.uCloud, env.cloud || 0); gl.uniform1f(u.uSat, env.sat || 1); gl.uniform3fv(u.uLampP, lamp.p); gl.uniform3fv(u.uLampD, lamp.d);
       gl.uniform1fv(u.uL, [0, 0, 0, 0, 0]); gl.uniform3f(u.uPaint, .6, .6, .6);
       put(scene.ground, I, u); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); put(scene.solid, I, u);
       for (const i of items) { if (i.only ? !i.only.includes(v.name) : i.hide && i.hide.includes(v.name)) continue; gl.uniform3fv(u.uPaint, i.paint || [.6, .6, .6]); gl.uniform1fv(u.uL, i.lights || [0, 0, 0, env.night ? 1 : 0, 0]); put(i.geo, i.m, u); }

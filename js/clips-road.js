@@ -52,7 +52,7 @@ const Sets = {
 const Clips = {
   moveoff: { title: 'Moving off and pulling up', view: { follow: 22, lead: 7, lockY: 0 }, build(w) {
     Sets.straight(w, { x1: 130 }); const K = 2.1, path = Path.weave([[-20, K], [-17, K], [-3, LANE - .1], [60, LANE - .1], [74, K + .02], [80, K + .02]]);
-    return { path, actors: [{ type: 'car', paint: 'red', path: Path.weave([[-95, LANE], [-60, LANE], [-36, -.6], [-4, -.6], [18, LANE], [150, LANE]]), keys: [[0, 0], [2, 40], [2.9, 112], [4, 240]] }, parked(95, K, 0, 'white'), { type: 'person', paint: 'teal', path: Path.line([[10, 4.6], [40, 4.6]]), keys: [[0, 0], [7.9, 30]] }], steps: [
+    return { path, actors: [{ type: 'car', paint: 'red', path: Path.weave([[-95, LANE], [-60, LANE], [-36, -.6], [-4, -.6], [18, LANE], [70, LANE], [84, -.7], [102, -.7], [116, LANE], [150, LANE]]), keys: [[0, 0], [2, 40], [2.9, 112], [4, 240]] }, parked(95, K, 0, 'white'), { type: 'person', paint: 'teal', path: Path.line([[10, 4.6], [40, 4.6]]), keys: [[0, 0], [7.9, 30]] }], steps: [
       { t: 'Car ready: first gear, clutch to the biting point. Handbrake still on.', hold: 3 },
       { t: 'All-round check, starting over your left shoulder and finishing over your right.', look: 'around', hold: 4.5 },
       { t: 'A car is coming up behind. Wait for it. Never make anyone slow down for you.', look: 'mirror-r', hold: 3.2 },
@@ -74,8 +74,8 @@ const Clips = {
       { t: 'Straighten up, check the interior mirror for what is now behind, and build speed.', look: 'mirror-c', to: path.len, v: 8, end: 8 }] };
   } },
   rightturn: { title: 'Turning right into a side road', view: { x: -6, y: -5, w: 54, h: 34 }, build(w) {
-    Sets.junction(w, [-1]); const y = 1.02, path = Path.join([Path.weave([[-50, LANE], [-38, LANE], [-20, y], [-12, y]]), Path.line([[-12, y], [LANE, y, 4.6], [LANE, -34]])]), on = (p, keys) => ({ type: 'car', paint: p, path: Path.line([[75, -LANE], [-75, -LANE]]), keys });
-    return { path, actors: [on('white', [[0, 0], [3, 40], [3.7, 78], [5, 130], [6, 150]]), on('green', [[0, 0], [3, 14], [3.95, 92], [5, 130], [6, 150]])], steps: [
+    Sets.junction(w, [-1]); const y = 1.02, path = Path.join([Path.weave([[-50, LANE], [-38, LANE], [-20, y], [-12, y]]), Path.line([[-12, y], [LANE, y, 4.6], [LANE, -34]])]), on = (p, x, keys, gone) => ({ type: 'car', paint: p, path: Path.line([[x, -LANE], [-78, -LANE]]), keys, show: [0, gone] });
+    return { path, actors: [on('white', 75, [[0, 0], [3, 40], [3.7, 78], [5, 148], [6, 153]], 5), on('green', 88, [[0, 0], [3, 27], [3.95, 105], [5, 143], [6, 166]], 5.9)], steps: [
       { v0: 12, t: 'Mirrors: interior, then right, in case anyone is overtaking.', look: 'mirror-r', to: 12, v: 11, end: 9 },
       { t: 'Signal right, then move up to just left of the centre line.', sig: 'R', to: 28, v: 9, end: 6, b: 1.2 },
       { t: 'Slow down and change to second. Look right into the road you are joining.', look: 'right', sig: 'R', to: 41, v: 6, end: 3.5, b: 1.2 },
@@ -85,7 +85,7 @@ const Clips = {
   } },
   emergeleft: { title: 'Emerging left from a T-junction', view: { x: -7, y: -5, w: 52, h: 33 }, build(w) {
     Sets.junction(w, [-1]); const path = Path.line([[-LANE, -38], [-LANE, -LANE, 5], [-44, -LANE]]);
-    return { path, actors: [{ type: 'car', paint: 'red', path: Path.line([[75, -LANE], [-75, -LANE]]), keys: [[0, 0], [2, 30], [3.35, 85], [4, 150]] }, { type: 'cyclist', paint: 'hi', path: Path.line([[62, -2.5], [-90, -2.5]]), keys: [[0, 0], [2.9, 28], [3.95, 80], [4.6, 118], [6, 152]] }], steps: [
+    return { path, actors: [{ type: 'car', paint: 'red', path: Path.weave([[75, -LANE], [67, -LANE], [56, .1], [28, .1], [12, -LANE], [-88, -LANE]]), keys: [[0, 0], [2, 30], [3.35, 85], [4, 150]], show: [0, 4] }, { type: 'cyclist', paint: 'hi', path: Path.line([[62, -2.5], [-90, -2.5]]), keys: [[0, 0], [2.9, 28], [3.95, 80], [4.6, 118], [6, 152]], show: [0, 6] }], steps: [
       { v0: 8, t: 'Give way sign ahead. Mirrors, then signal left.', look: 'mirror-l', sig: 'L', to: 13, v: 8, end: 6 },
       { t: 'Keep to the left and slow down. Plan to stop unless you can see it is clear.', sig: 'L', to: 25, v: 6, end: 3, b: 1.2 },
       { t: 'Stop just behind the broken lines. Handbrake if you will be waiting.', sig: 'L', to: 31, v: 3, hold: 1.2 },
@@ -196,7 +196,7 @@ const Clips = {
       { t: 'Back in position with a clear gap. If you plan to turn left soon, stay behind instead.', to: path.len, v: 12, end: 12 }] };
   } },
   zebra: { title: 'Zebra crossings', view: { follow: 26, lead: 8, lockY: 0 }, build(w) {
-    Sets.straight(w, { skip: [[68, 84]] }); w.zebra(16, 0, 0); const path = Path.line([[-44, LANE], [62, LANE]]);
+    Sets.straight(w, { skip: [[56, 84]] }); w.zebra(16, 0, 0); const path = Path.line([[-44, LANE], [62, LANE]]);
     return { path, actors: [{ type: 'person', paint: 'red', path: Path.line([[26, 4.6], [16, 4.6, .4], [16, -5]]), keys: [[0, 0], [1.9, 9.2], [2.15, 9.6], [3.95, 19]] }, { type: 'child', paint: 'yellow', path: Path.line([[26.8, 5.2], [16.8, 5.2, .4], [16.8, -5]]), keys: [[0, 0], [1.9, 9.4], [2.15, 9.8], [3.95, 19.6]] }], steps: [
       { v0: 12, t: 'Flashing amber globes and zig-zag lines: a zebra crossing. Mirrors, then slow down.', look: 'mirror-c', to: 22, v: 11, end: 7, b: 1.6 },
       { t: 'People are waiting. Be ready to stop for anyone waiting to cross, as well as anyone already on it.', to: 52.8, v: 7, end: 1.2, b: 1.2 },
@@ -208,7 +208,7 @@ const Clips = {
     const x1 = 900, on = Path.curve([[-40, 48], [0, 36], [60, 15], [90, 10.6], [140, 9.1], [190, 9.1], [230, 8.2]]), off = Path.curve([[550, 5.6], [600, 8.6], [650, 9.8], [700, 14], [760, 28], [820, 48], [860, 62]]);
     Sets.dual(w, { x1, gaps: [[88, 235], [555, 665]], slip: x => x < 120 ? Math.max(0, 60 - x * .4) : x > 640 ? (x - 640) * .42 : 0 }); for (const r of [on, off]) { w.strip(L.road, r, -2.1, 2.2, COL.road, MAT.asphalt); w.strip(L.mark, r, 1.9, 2.02, COL.white); } w.dashes(Path.line([[95, 7.3], [235, 7.3]]), 0, 1, 1, .2); w.dashes(Path.line([[555, 7.3], [660, 7.3]]), 0, 1, 1, .2); w.sign(500, 11, 0, 'green', 2.6);
     const path = Path.curve([[-40, 48], [0, 36], [60, 15], [90, 10.6], [140, 9.2], [165, 9.0], [195, 7.2], [225, 5.5], [265, 5.48], [290, 5.3], [320, 2.1], [345, 1.83], [425, 1.83], [450, 2.1], [482, 5.3], [510, 5.48], [550, 5.6], [600, 8.6], [650, 9.8], [700, 14], [760, 28], [800, 41]]), lane = (y, p, keys, type = 'car') => ({ type, paint: p, path: Path.line([[-60, y], [x1, y]]), keys });
-    return { path, actors: [lane(5.48, 'red', [[0, 20], [1, 150], [2, 320], [3, 470], [4, 600], [5, 760], [6, 960]]), lane(5.48, 'white', [[0, 250], [1, 310], [2, 365], [3, 415], [4, 445], [5, 478], [6, 530], [7, 590], [8, 660]], 'lorry'), lane(1.83, 'black', [[0, 0], [1, 120], [2, 290], [3, 450], [4, 600], [5, 760], [6, 960]]), { type: 'car', paint: 'silver', path: Path.line([[x1, -5.8], [-60, -5.8]]), keys: [[0, 0], [8, 900]] }], steps: [
+    return { path, actors: [{ ...lane(5.48, 'red', [[0, 20], [1, 150], [2, 320], [3, 470], [4, 600], [5, 760], [6, 960]]), path: Path.weave([[-60, 5.48], [70, 5.48], [180, 1.83], [x1, 1.83]]) }, lane(5.48, 'white', [[0, 250], [1, 310], [2, 365], [3, 415], [4, 445], [5, 478], [6, 530], [7, 590], [8, 660]], 'lorry'), lane(1.83, 'black', [[0, 0], [1, 110], [2, 265], [3, 420], [4, 570], [5, 730], [6, 930]]), { type: 'car', paint: 'silver', path: Path.line([[x1, -5.8], [-60, -5.8]]), keys: [[0, 0], [8, 900]] }], steps: [
       { v0: 12, t: 'On the slip road: look right early to judge the traffic you are joining.', look: 'right', glance: .6, to: 72, v: 17, end: 17 },
       { t: 'Use the whole slip road to match their speed. Mirrors, signal right, blind spot.', look: 'blind-r', glance: .5, sig: 'R', to: 176, v: 26, end: 26 },
       { t: 'You give way to traffic already there. Slide into a safe gap in the left lane. Cancel the signal.', sig: 'R', to: 290, v: 28, end: 28 },
@@ -232,8 +232,8 @@ const Clips = {
       { t: 'Learners can only use motorways with an approved instructor in a car with dual controls.', to: path.len, v: 28, end: 28 }] };
   } },
   estop: { title: 'Emergency stop', view: { follow: 24, lead: 8, lockY: 0 }, mirrors: true, build(w) {
-    Sets.straight(w, { x1: 110, half: 4.2 }); const path = Path.line([[-50, 1.1], [60, 1.1]]);
-    return { path, actors: [parked(17.5, 3.1, 0, 'black', 'van'), { type: 'child', paint: 'yellow', path: Path.line([[25.5, 7], [25.5, -5.4]]), keys: [[0, 0], [.75, .6], [1.5, 4.2], [2.2, 4.4], [3.9, 12.4]] }], steps: [
+    Sets.straight(w, { x1: 110, half: 4.5 }); const path = Path.line([[-50, 1.1], [60, 1.1]]);
+    return { path, actors: [parked(17.5, 3.5, 0, 'black', 'van'), { type: 'child', paint: 'yellow', path: Path.line([[25.5, 7], [25.5, -5.4]]), keys: [[0, 0], [.75, .6], [1.5, 4.2], [2.2, 4.4], [3.9, 12.4]] }], steps: [
       { v0: 12.5, t: 'Drive normally at up to 30 mph. Both hands on the wheel.', to: 46, v: 13, end: 13 },
       { t: 'STOP! Brake firmly and straight away. Keep both hands on the wheel.', say: 'Stop! Brake firmly and straight away. Keep both hands on the wheel.', to: 61, v: 13, b: 6.4, hold: .6 },
       { t: 'Brake first, then clutch down just before you stop. With ABS, keep pressing hard even if the pedal judders.', hold: 4.5 },

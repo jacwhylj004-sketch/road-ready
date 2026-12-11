@@ -1,6 +1,6 @@
 {
-    "build":  2,
-    "name":  "1.1",
-    "notes":  "Closer to the real tests: over 650 questions, 36 longer hazard clips, a stricter mock theory test, and a mock driving test marked like the real one.",
+    "build":  3,
+    "name":  "1.2",
+    "notes":  "Hazard clips rebuilt to match the real test: no cars driving through each other, more realistic roads and traffic, and the same screen as the exam.",
     "shell":  1
 }
