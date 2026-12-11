@@ -1,6 +1,6 @@
 {
-    "build":  1,
-    "name":  "1.0",
-    "notes":  "First version.",
+    "build":  2,
+    "name":  "1.1",
+    "notes":  "Closer to the real tests: over 650 questions, 36 longer hazard clips, a stricter mock theory test, and a mock driving test marked like the real one.",
     "shell":  1
 }

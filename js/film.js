@@ -13,7 +13,7 @@ function Film(def, opt = {}) {
 }
 
 // "What you'll learn": short pieces of many videos, one after another.
-const REEL = [['moveoff', .45, 'orbit', 'Moving off'], ['rightturn', .55, 'top', 'Turning at junctions'], ['rbright', .5, 'orbit', 'Roundabouts'], ['meeting', .4, 'driver', 'Meeting traffic'], ['zebra', .45, 'orbit', 'Pedestrian crossings'], ['cyclist', .5, 'orbit', 'Passing cyclists safely'], ['parallel', .55, 'top', 'Parallel parking'], ['bayreverse', .6, 'orbit', 'Bay parking'], ['estop', .5, 'driver', 'Emergency stops'], ['dual', .35, 'orbit', 'Dual carriageways'], ['motorway', .5, 'driver', 'Motorways'], ['h21', .3, 'driver', 'Night driving'], ['h14', .55, 'driver', 'Hazard perception']];
+const REEL = [['moveoff', .45, 'orbit', 'Moving off'], ['rightturn', .55, 'top', 'Turning at junctions'], ['rbright', .5, 'orbit', 'Roundabouts'], ['meeting', .4, 'driver', 'Meeting traffic'], ['zebra', .45, 'orbit', 'Pedestrian crossings'], ['cyclist', .5, 'orbit', 'Passing cyclists safely'], ['parallel', .55, 'top', 'Parallel parking'], ['bayreverse', .6, 'orbit', 'Bay parking'], ['estop', .5, 'driver', 'Emergency stops'], ['dual', .35, 'orbit', 'Dual carriageways'], ['motorway', .5, 'driver', 'Motorways'], ['h21', .4, 'driver', 'Night driving'], ['h14', .74, 'driver', 'Hazard perception']];
 function Reel() {
   const box = h('div', { class: 'reel' }), cap = h('div', { class: 'reelcap', hidden: true }), dots = h('div', { class: 'reeldots', 'aria-hidden': 'true' }, REEL.map(() => h('i')));
   let i = 0, film = null, alive = true, started = false; const big = h('button', { class: 'reelplay', onclick: () => start() }, icon('play'), h('span', {}, h('b', {}, 'See what you’ll learn'), h('small', {}, 'One-minute preview')));
