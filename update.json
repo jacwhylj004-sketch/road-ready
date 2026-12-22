@@ -1,13 +1,13 @@
 {
-    "build":  3,
-    "name":  "1.2",
+    "build":  4,
+    "name":  "1.3",
     "shell":  1,
-    "notes":  "Hazard clips rebuilt to match the real test: no cars driving through each other, more realistic roads and traffic, and the same screen as the exam.",
+    "notes":  "Theory section remade to work like the real test: 300 more questions with Highway Code rule numbers, 66 more signs, picture-answer sign questions, a test centre view with a review screen, DVSA topic names and fuller topic notes.",
     "files":  [
                   {
                       "path":  "index.html",
-                      "sha256":  "6ae8118306f5e1e6ad8c2ef10924e0740c9efc88b8678b78f6c7cd7aa91a749d",
-                      "size":  1407
+                      "sha256":  "e73eec16593638780a481292ac675da1d4687c06dcde5ccca4603106cbd67e46",
+                      "size":  1444
                   },
                   {
                       "path":  "manifest.webmanifest",
@@ -16,8 +16,8 @@
                   },
                   {
                       "path":  "style.css",
-                      "sha256":  "44368f5fe6e0403a80e084208709b8441f73e4c7f91e223cebba6e39a8510b9b",
-                      "size":  31792
+                      "sha256":  "c5764567ad318124f7bb0183f13d9b7d5ff766956533ee1886adeb57edb5fb43",
+                      "size":  34456
                   },
                   {
                       "path":  "sw.js",
@@ -26,8 +26,8 @@
                   },
                   {
                       "path":  "version.json",
-                      "sha256":  "bdb53db92bb3ed275dfc2e0fd9b7211624c3027915452c30524b0d1b0d826e09",
-                      "size":  226
+                      "sha256":  "1065864b2b331154ecc0fa21dc137edec9085b49d159ed426207fca349f89383",
+                      "size":  307
                   },
                   {
                       "path":  "icons/icon-192.png",
@@ -41,8 +41,8 @@
                   },
                   {
                       "path":  "js/app.js",
-                      "sha256":  "f153f37b8234fb57a82d85995b47a55acbd58580be02962b0e0d4bbfedc309bf",
-                      "size":  48311
+                      "sha256":  "90568484c34a5f65b9f0bfd17b69459e641504f49250b68da1426b4a34528b9d",
+                      "size":  48653
                   },
                   {
                       "path":  "js/bank-a.js",
@@ -56,13 +56,18 @@
                   },
                   {
                       "path":  "js/bank-c.js",
-                      "sha256":  "fe8d4595515b565d7c24191e59ff51ef97e16466034e1b272194a17df273c75a",
-                      "size":  24619
+                      "sha256":  "d50091b45572333ee08f02a4248eaf5078f1a3b999bcc2545f355b0953b18974",
+                      "size":  24628
                   },
                   {
                       "path":  "js/bank-d.js",
-                      "sha256":  "09f18ea7d29214691284c96f27cab71681db3b51c47cdf74aa5e1e7906a8fdad",
-                      "size":  59574
+                      "sha256":  "2c6807878de656105c3f4dd9fff19372045ecc4772720183611b7212182d2655",
+                      "size":  59590
+                  },
+                  {
+                      "path":  "js/bank-e.js",
+                      "sha256":  "31b05b83093c2b0aadf0383488119ef5962bf68cbd0975d6781d79643b880457",
+                      "size":  80530
                   },
                   {
                       "path":  "js/clips-park.js",
@@ -121,23 +126,23 @@
                   },
                   {
                       "path":  "js/signs.js",
-                      "sha256":  "650f539b989ac4aa4c52477218577d3ac864c724867b556119a8a990d0181ba7",
-                      "size":  24376
+                      "sha256":  "b00cee7535ee2b92d3d2d2ef9409b95b8ece436b56813f52f8a546ef357a4a16",
+                      "size":  42249
                   },
                   {
                       "path":  "js/tests.js",
-                      "sha256":  "a85449ffc1ca59d47b6b110eaa92a6649c698f37ff84c32739545b8e757e354a",
-                      "size":  23461
+                      "sha256":  "ede090217b4e49a2087271dca4559529d78d79dfa2a77915fd525744f63a290e",
+                      "size":  27414
                   },
                   {
                       "path":  "js/topics.js",
-                      "sha256":  "8204da3fefd792cbeab9b91c0e8846636a859b4025c0b587bef98fc5864277a2",
-                      "size":  17799
+                      "sha256":  "2af53b9ffca136183055c170e40f5404205963491beae1f26b65abf197e5b31f",
+                      "size":  31799
                   },
                   {
                       "path":  "js/util.js",
-                      "sha256":  "32f5629337914b65ccb991ed9d4c89155f13077c418ef808135ed5322e523b58",
-                      "size":  9678
+                      "sha256":  "f3667722be03c8c277b4009314541a39cbeee9404fcd43f5301b5ea6920ebf04",
+                      "size":  9689
                   },
                   {
                       "path":  "js/world.js",

@@ -25,7 +25,7 @@ const Store = {
   read(k) { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } },
   write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   fix(d) { d = d && typeof d === 'object' ? d : {}; for (const m of MAPS) if (!d[m] || typeof d[m] !== 'object') d[m] = {}; d.reset = +d.reset || 0; return d; },
-  load() { this.data = this.fix(this.read(this.KEY)); this.prefs = Object.assign({ voice: true, auto: false, theme: 'auto' }, this.read(this.PKEY)); },
+  load() { this.data = this.fix(this.read(this.KEY)); this.prefs = Object.assign({ voice: true, auto: false, theme: 'auto', tcv: true }, this.read(this.PKEY)); },
   pref(k, v) { this.prefs[k] = v; this.write(this.PKEY, this.prefs); },
   save() { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 250); },
   flush() { clearTimeout(this.timer); this.write(this.KEY, this.data); },
