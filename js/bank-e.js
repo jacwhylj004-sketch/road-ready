@@ -1,5 +1,5 @@
-// Theory questions, part 5: everything else in The Highway Code that a car driver can be asked about. Added in version 1.3 after
-// every rule (1 to 307), the annexes, signals, signs and markings were checked against the questions already here.
+// Theory questions, part 5: more of The Highway Code that a car driver can be asked about. Added in version 1.3 after the driver rules
+// (89 to 307), H1 to H3, the annexes, signals, signs and markings were read and compared with the questions already here.
 // Written for this app; these are not DVSA's own questions. Same line layout as bank-a.js.
 'use strict';
 more('alert', [

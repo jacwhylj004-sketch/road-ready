@@ -3,11 +3,15 @@
 const Qs = {}, QBy = {};
 (() => {
   const put = (topic, id, q, right, wrong, why, pic, vid) => { const o = { id, topic, q, right, opts: [right, ...wrong], why, pic, vid }; QBy[id] = o; return o; };
-  for (const t of Topics) Qs[t.id] = (Bank[t.id] || []).map(a => put(t.id, hash(a[0] + a[1]), a[0], a[1], a.slice(2, 5), a[5], a[6]));
+  for (const t of Topics) Qs[t.id] = (Bank[t.id] || []).map(a => { const o = put(t.id, hash(a[0] + a[1] + (a[6] && Extra.by[a[6]] ? a[6] : '')), a[0], a[1], a.slice(2, 5), a[5], a[6]); if (o.opts.every(x => Extra.by[x])) o.pics = true; return o; });
+  // dashboard lights: every other one the other way round, with lights to choose from
+  Extra.lamps.forEach((s, i, all) => { const wrong = [1, 2, 3].map(k => all[(i + k * 7) % all.length]), o = i % 2 ? put('safety', 'lp-' + s.id, `Which light means “${s.name}”?`, s.id, wrong.map(w => w.id), s.note) : put('safety', 'lg-' + s.id, 'What does this dashboard light mean?', s.name, wrong.map(w => w.name), s.note, s.id); o.pics = !!(i % 2); Qs.safety.push(o); });
+  // signs so close in meaning that one must not be a wrong answer for the other
+  const CLOSE = 'clearway redclear nostopset|noentry noentrycyc|nomotor nomotorsolo novehicles|buscycle bustaxi|shared sepcycle horseshare|msolid mdblsolid|hospital hosputc|sos sosdist|cattle cowman|ridden nohorse|merge mergeright|wild deer hedgehog|frail blindped|bluebadge mdisabled|ccz cleanair lez|homezone sharedspace|redx tidal|height headroom|hump mhumps|vhazard noexplos'.split('|').map(x => x.split(' ')), close = (a, b) => CLOSE.some(c => c.includes(a.id) && c.includes(b.id));
   // one question for every sign, with wrong answers from the same group
-  const word = { light: 'signal', mark: 'road marking', works: 'road works sign', vehicle: 'vehicle marking' }; for (const s of SG.list) { const peers = SG.list.filter(p => p.grp === s.grp && p.id !== s.id), i = SG.list.indexOf(s), wrong = []; for (let k = 1; wrong.length < 3; k++) { const p = peers[(i * 7 + k * 5) % peers.length]; if (!wrong.includes(p.name)) wrong.push(p.name); if (k > 60) { for (const q of peers) if (wrong.length < 3 && !wrong.includes(q.name)) wrong.push(q.name); } } Qs.signs.push(put('signs', 'sg-' + s.id, `What does this ${word[s.grp] || 'sign'} mean?`, s.name, wrong, s.note || s.name + '.', s.id)); }
+  const word = { light: 'signal', mark: 'road marking', works: 'road works sign', vehicle: 'vehicle marking', arm: 'arm signal' }; for (const s of SG.list) { const peers = SG.list.filter(p => p.grp === s.grp && p.id !== s.id && !close(p, s)), i = SG.list.indexOf(s), wrong = []; for (let k = 1; wrong.length < 3; k++) { const p = peers[(i * 7 + k * 5) % peers.length]; if (!wrong.includes(p.name)) wrong.push(p.name); if (k > 60) { for (const q of peers) if (wrong.length < 3 && !wrong.includes(q.name)) wrong.push(q.name); } } Qs.signs.push(put('signs', 'sg-' + s.id, `What does this ${word[s.grp] || 'sign'} mean?`, s.name, wrong, s.note || s.name + '.', s.id)); }
   // and one the other way round, as in the real test: the name, with four signs to choose from
-  const what = { light: 'signal', mark: 'road marking', works: 'road works sign', vehicle: 'vehicle marking' }; for (const s of SG.list) { const peers = SG.list.filter(p => p.grp === s.grp && p.id !== s.id), i = SG.list.indexOf(s), wrong = []; for (let k = 1; wrong.length < 3 && k < 200; k++) { const p = peers[(i * 11 + k * 3) % peers.length]; if (!wrong.includes(p.id)) wrong.push(p.id); } for (const q of peers) if (wrong.length < 3 && !wrong.includes(q.id)) wrong.push(q.id); const o = put('signs', 'sp-' + s.id, `Which ${what[s.grp] || 'sign'} means “${s.name}”?`, s.id, wrong, s.note || s.name + '.'); o.pics = true; Qs.signs.push(o); }
+  const what = { light: 'signal', mark: 'road marking', works: 'road works sign', vehicle: 'vehicle marking', arm: 'arm signal' }; for (const s of SG.list) { const peers = SG.list.filter(p => p.grp === s.grp && p.id !== s.id && !close(p, s)), i = SG.list.indexOf(s), wrong = []; for (let k = 1; wrong.length < 3 && k < 200; k++) { const p = peers[(i * 11 + k * 3) % peers.length]; if (!wrong.includes(p.id)) wrong.push(p.id); } for (const q of peers) if (wrong.length < 3 && !wrong.includes(q.id)) wrong.push(q.id); const o = put('signs', 'sp-' + s.id, `Which ${what[s.grp] || 'sign'} means “${s.name}”?`, s.id, wrong, s.note || s.name + '.'); o.pics = true; Qs.signs.push(o); }
   VideoSets.forEach(v => { v.items = v.qs.map(a => put('video', 'v-' + hash(v.clip + a[0]), a[0], a[1], a.slice(2, 5), a[5], null, v.clip)); });
 })();
 // how many of the 47 ordinary questions come from each topic in a full mock (my own balance; DVSA does not publish one)
@@ -17,10 +21,12 @@ const pickQs = (list, n) => shuffle(list).map(q => { const e = Store.get('q', q.
 const choose = (list, n) => { const c = pickQs(list, n); return shuffle([...c.slice(0, Math.ceil(n * .7)), ...shuffle(c.slice(Math.ceil(n * .7)))].slice(0, n)); };
 const topicStat = id => { const l = Qs[id], seen = l.map(q => Store.get('q', q.id)).filter(Boolean), ok = seen.filter(e => e.ok).length; return { total: l.length, seen: seen.length, ok, pc: l.length ? ok / l.length : 0 }; };
 
-const qPic = q => q.pic ? h('div', { class: 'qpic' }, SG.svg(q.pic)) : null;
+// a picture by its id: a sign, or one from pics.js
+const picOf = (id, cls) => SG.svg(id, cls) || Extra.svg(id, cls), picName = id => (SG.by[id] || Extra.by[id] || {}).name;
+const qPic = q => q.pic ? h('div', { class: 'qpic' + (/^[sp]-/.test(q.pic) ? ' wide' : '') }, picOf(q.pic)) : null;
 // an answer as shown on a button: words, or a sign when the answers are pictures
-const face = (q, o) => q.pics ? h('span', { class: 'optpic' }, SG.svg(o)) : h('span', {}, o);
-const ansFace = (q, o) => q.pics && SG.by[o] ? h('span', { class: 'ansface' }, SG.svg(o, 'sign tiny'), SG.by[o].name) : o;
+const face = (q, o) => q.pics ? h('span', { class: 'optpic' }, picOf(o)) : h('span', {}, o);
+const ansFace = (q, o) => q.pics && picName(o) ? h('span', { class: 'ansface' }, picOf(o, 'sign tiny'), picName(o)) : o;
 const sayQ = (q, opts) => q.pics ? q.q + '. Choose picture A, B, C or D.' : [q.q, ...opts.map((o, k) => 'ABCD'[k] + '. ' + o)].join('. ');
 const starB = id => { const b = h('button', { class: 'ic star', 'aria-label': 'Save this question', 'aria-pressed': String(!!Store.get('bm', id)), onclick: () => { Store.get('bm', id) ? Store.del('bm', id) : Store.put('bm', id, { on: 1 }); b.setAttribute('aria-pressed', String(!!Store.get('bm', id))); } }, icon('star')); return b; };
 
@@ -28,21 +34,23 @@ const starB = id => { const b = h('button', { class: 'ic star', 'aria-label': 'S
 function Practice(title, list, back) {
   let i = 0, right = 0, asked = 0; const queue = [...list], again = new Set(), root = h('div', { class: 'quiz' }), n = list.length;
   function show() {
-    const q = queue[i]; if (!q) return finish(); const opts = shuffle(q.opts); let done = false;
+    if (Speech.busy) Speech.stop(); const q = queue[i]; if (!q) return finish(); const opts = shuffle(q.opts); let done = false;
     const btns = opts.map((o, k) => h('button', { class: 'opt', 'aria-label': q.pics ? 'Picture ' + 'ABCD'[k] : null, onclick: () => pick(o) }, h('span', { class: 'key' }, 'ABCD'[k]), face(q, o))), after = h('div', { class: 'after', 'aria-live': 'polite' });
     function pick(o) { if (done) return; done = true; const ok = o === q.right; asked++; if (ok) right++; else if (!again.has(q.id)) { again.add(q.id); queue.push(q); } Store.answer(q.id, ok); btns.forEach((b, k) => { b.disabled = true; if (opts[k] === q.right) b.classList.add('good'); else if (opts[k] === o) b.classList.add('bad'); }); after.append(h('div', { class: 'why ' + (ok ? 'good' : 'bad') }, h('b', {}, ok ? 'Right. ' : 'Not quite. '), q.why), h('button', { class: 'btn primary wide', onclick: () => { i++; show(); } }, i + 1 < queue.length ? 'Next question' : 'See how you did')); after.lastChild.focus({ preventScroll: true }); after.lastChild.scrollIntoView({ block: 'nearest' }); }
-    fill(root, h('div', { class: 'quizbar' }, h('span', {}, i < n ? `Question ${i + 1} of ${n}` : 'Try again: ' + plural(queue.length - i, 'question') + ' left'), h('span', { class: 'grow' }), h('span', { class: 'dim' }, `${right} right`), starB(q.id)), h('div', { class: 'meter' }, h('i', { style: `width:${i / queue.length * 100}%` })), h('div', { class: 'qbox' + (q.pic ? ' haspic' : '') }, qPic(q), h('h2', { class: 'qtext' }, q.q)), h('div', { class: 'opts' + (q.pics ? ' pics' : '') }, btns), after); window.scrollTo(0, 0);
+    fill(root, h('div', { class: 'quizbar' }, h('span', {}, i < n ? `Question ${i + 1} of ${n}` : 'Try again: ' + plural(queue.length - i, 'question') + ' left'), h('span', { class: 'grow' }), h('span', { class: 'dim' }, `${right} right`), voiceB(sayQ(q, opts)), starB(q.id)), h('div', { class: 'meter' }, h('i', { style: `width:${i / queue.length * 100}%` })), h('div', { class: 'qbox' + (q.pic ? ' haspic' : '') }, qPic(q), h('h2', { class: 'qtext' }, q.q)), h('div', { class: 'opts' + (q.pics ? ' pics' : '') }, btns), after); window.scrollTo(0, 0);
     Keys.quiz = e => { const k = 'abcd'.indexOf(e.key.toLowerCase()), m = '1234'.indexOf(e.key); if (!done && (k >= 0 || m >= 0)) { pick(opts[k >= 0 ? k : m]); return true; } return false; };
   }
   function finish() { Keys.quiz = null; const first = n - again.size; fill(root, h('div', { class: 'result ' + (first / n >= .86 ? 'pass' : 'near') }, h('p', { class: 'eyebrow' }, title), h('div', { class: 'score' }, `${first}`, h('small', {}, ` / ${n}`)), h('p', {}, first === n ? 'All right first time.' : `${plural(again.size, 'question')} needed another go. ${first / n >= .86 ? 'That is above the pass mark.' : 'The theory test needs 86%.'}`)), h('div', { class: 'btnrow' }, h('button', { class: 'btn primary', onclick: () => go(back, true) }, 'Done'))); }
   if (!n) root.append(h('div', { class: 'empty' }, h('p', {}, 'There are no questions here yet.'), h('button', { class: 'btn', onclick: () => go(back) }, 'Back'))); else show();
-  return { el: root, leave() { Keys.quiz = null; } };
+  return { el: root, leave() { Keys.quiz = null; if (Speech.busy) Speech.stop(); } };
 }
 
 // Mock test. kind: 'full' | 'topic:<id>' | 'showtell'. Progress is kept so that closing the app does not lose it.
 const EXAM = 'roadready-exam';
 const Exam = {
   saved() { const e = Store.read(EXAM); return e && e.ids && e.ids.every(i => QBy[i]) ? e : null; }, drop() { localStorage.removeItem(EXAM); },
+  // a timed test of questions chosen by the user
+own(ids) { const left = Math.ceil(ids.length * 57 / 50) * 60; return { kind: 'own', title: 'Your own test', ids, vid: null, pass: Math.ceil(ids.length * .86), total: left, left, ans: {}, flags: {}, order: ids.map(() => shuffle([0, 1, 2, 3])), at: 0 }; },
   make(kind) {
     let ids, mins, pass, title, vid = null;
     if (kind.startsWith('topic:')) { const t = TopicOf[kind.slice(6)]; ids = choose(Qs[t.id], Math.min(20, Qs[t.id].length)).map(q => q.id); mins = Math.ceil(ids.length * 57 / 50); title = t.name + ' mock'; }

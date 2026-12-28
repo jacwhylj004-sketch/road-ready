@@ -1,6 +1,6 @@
 {
-    "build":  4,
-    "name":  "1.3",
-    "notes":  "Theory section remade to work like the real test: 300 more questions with Highway Code rule numbers, 66 more signs, picture-answer sign questions, a test centre view with a review screen, DVSA topic names and fuller topic notes.",
+    "build":  5,
+    "name":  "1.4",
+    "notes":  "Covers much more of the theory test: 429 more questions, with road scenes, tyres and dashboard lights, 108 more signs and arm signals, 8 more hazard clips, the Highway Code in plain words, search, build-your-own tests, a weak areas quiz, a readiness score and a daily plan to your test date.",
     "shell":  1
 }

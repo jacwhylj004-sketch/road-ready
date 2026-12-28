@@ -138,3 +138,46 @@ moreNotes('incidents',
 moreNotes('loading',
   ['Towing and loads (Rules 98, 250 and 265)', ['A trailer needs a secondary coupling, such as a chain or breakaway cable.', 'Towing with a rope is risky. A solid bar or professional recovery is better.', 'Your handbook gives the most you may tow and the tow ball load.', 'Trailers and vehicles with projecting loads must have lights when left on a road at night.', 'Towing on a motorway with three or more lanes: never the right-hand lane.', 'sign:nocaravan', 'sign:length']]);
 const Stopping = [[20, 6, 6], [30, 9, 14], [40, 12, 24], [50, 15, 38], [60, 18, 55], [70, 21, 75]];
+// Added in 1.4: the rest of DVSA's car theory syllabus. "pic:id" shows a picture from pics.js.
+moreNotes('alert',
+  ['Mirrors and looking round', ['Interior mirrors are usually flat glass and show true distance. Door mirrors are usually curved, so things look smaller and further away.', 'Keep your eyes moving: far ahead, near, mirrors, dials, and back again.', 'Blind-spot lights and cameras help, but you must still look.', 'pic:s-blind']],
+  ['Planning a journey', ['Plan the route and set the sat nav before you go. It may not know about closures, new limits or narrow lanes.', 'Avoid the busiest hours, and allow extra time so that you are not tempted to rush.', 'Sit upright and comfortable. Set the seat first, then the head restraint, the wheel and the mirrors.']]);
+moreNotes('attitude',
+  ['Defensive driving', ['Leave time and space for other people’s mistakes.', 'Hold back so that side roads and crossings stay clear.', 'If you hold up a queue, pull in where it is safe. Never wave people past.', 'For short trips, think about walking, cycling or public transport.']],
+  ['Parallel crossings and bus gates', ['Give way to people walking and to people cycling at a parallel crossing.', 'A bus on a blue circle means buses only, unless the sign adds others.', 'pic:s-parallel', 'sign:buscycle', 'sign:bustaxi']]);
+moreNotes('safety',
+  ['Dashboard lights', ['Red: stop as soon as it is safe. Amber: get it checked soon. Green or blue: something is switched on.', 'Most lights come on with the ignition and go out within a few seconds.', 'pic:l-oil', 'pic:l-battery', 'pic:l-temp', 'pic:l-brake', 'pic:l-engine', 'pic:l-abs', 'pic:l-tyre', 'pic:l-esc']],
+  ['Reading tyre wear', ['Worn in the middle: too much air. Worn on both edges: too little air. Worn on one edge: wheels out of line.', 'pic:p-tmid', 'pic:p-tedge', 'pic:p-tside']],
+  ['Head restraints and fluids', ['The top of the restraint should be as high as the top of your head, and close behind it.', 'Oil should be between the two marks. Check it on level ground with the engine off.', 'Low brake fluid may mean a leak. Do not drive until it has been checked.', 'pic:p-headok', 'pic:p-dipok', 'pic:p-fluid']],
+  ['Driver assistance systems', ['ABS stops the wheels locking. Traction control stops them spinning. Stability control (ESC) helps to stop a skid.', 'Emergency braking brakes for you if a crash seems likely. Adaptive cruise control keeps a gap. Lane assist nudges the wheel.', 'Dirt or snow on a sensor can turn them off. You are still the driver, and still responsible.']],
+  ['Fuel, electric cars and waste', ['E10 petrol holds up to 10% ethanol and suits most petrol cars. AdBlue is for the exhaust of many diesels and has its own tank.', 'Wrong fuel? Do not start the engine.', 'Electric cars are very quiet at low speed. Ease off early to put energy back in the battery.', 'Take old oil, batteries and tyres to a recycling site or a garage.']]);
+moreNotes('margins',
+  ['Understeer and oversteer', ['Understeer: the front runs wide. Ease off gently.', 'Oversteer: the back slides out. Ease off and steer into the slide.', 'Brake on the straight before a bend, not in it.', 'pic:s-skid']],
+  ['Load, towing and driver aids', ['A full car or a trailer needs more distance to stop.', 'Do not use cruise control on wet or icy roads.', 'Four-wheel drive helps you to move off. It does not help you to stop.', 'pic:p-gap']]);
+moreNotes('hazard',
+  ['Health and driving', ['You must tell DVLA about any condition that may affect your driving, such as diabetes treated with insulin. After an epileptic seizure you must also stop driving straight away.', 'Medicines can add to each other. Ask the pharmacist about driving.', 'Do not drive if a cold, stress or strong feelings take your mind off the road.', 'The same drink affects people differently, so no amount is a safe guide.']],
+  ['Scenes to recognise', ['Ask what you cannot see, and who might be there.', 'pic:s-icecream', 'pic:s-emerge', 'pic:s-uphill', 'pic:s-parked']]);
+moreNotes('vulnerable',
+  ['Scenes to recognise', ['pic:s-cycleleft', 'pic:s-pedside', 'pic:s-zebraq', 'pic:s-horse', 'pic:s-cycpass', 'pic:s-rbcycle', 'pic:s-asl', 'pic:s-tram']]);
+moreNotes('vehicles',
+  ['Room to turn', ['If you cannot see the mirrors of a lorry, its driver cannot see you.', 'Long vehicles may swing right before they turn left, and may use two lanes at a roundabout.', 'pic:s-lorryleft']]);
+moreNotes('handling',
+  ['Gears and automatics', ['Engine braking: ease off in a low gear to hold your speed on a long hill.', 'An automatic creeps when you let the brake off. Pressing the accelerator right down gives a lower gear for quick acceleration (kick-down).', 'Use the parking brake when you wait on a slope, not the clutch.', 'If you stall, make the car safe first, then start again.']],
+  ['Parking on a hill', ['Facing uphill by a kerb: turn the wheels away from it. Facing downhill: turn them towards it.', 'Leave it in gear, or in Park, with the parking brake on.', 'pic:p-upright', 'pic:p-downleft']],
+  ['Single-track roads', ['Pull into a passing place on your left, or wait opposite one on your right.', 'pic:s-passing']]);
+moreNotes('motorway',
+  ['Scenes to recognise', ['Fit into a gap when you join. Keep left when you are not overtaking. Never drive under a red X.', 'pic:s-join', 'pic:s-hog', 'pic:s-redx']],
+  ['Where am I?', ['Marker posts every 100 metres show the way to the nearest phone. Give the numbers when you ring for help.', 'sign:marker', 'sign:location', 'sign:sosdist']]);
+moreNotes('rules',
+  ['Junctions in pictures', ['Box junction: do not enter unless your exit is clear, except to wait to turn right behind oncoming traffic.', 'pic:s-boxfull', 'pic:s-boxright', 'pic:s-unmarked', 'pic:s-dualthin', 'pic:s-dualwide', 'pic:s-offside', 'pic:s-rbright', 'pic:s-dblcyc', 'pic:s-crossing', 'pic:s-jn10']],
+  ['Charges in towns', ['London has a congestion charge at certain times. Clean Air Zones charge some older vehicles. Scotland’s Low Emission Zones ban cars that do not meet the standard.', 'Check a number plate on GOV.UK before you go.', 'sign:ccz', 'sign:cleanair', 'sign:lez']]);
+moreNotes('signs',
+  ['Arm signals', ['Police and school crossing patrols: you must obey.', 'Drivers and riders use arm signals when their lights may not be seen.', 'sign:polfront', 'sign:polback', 'sign:polboth', 'sign:patstop', 'sign:armright', 'sign:armleft', 'sign:armslow']]);
+moreNotes('documents',
+  ['Who can stop you', ['Police officers, traffic officers and DVSA officers can all signal you to stop.', 'You can be fined for not telling DVLA about a medical condition that affects your driving.']]);
+moreNotes('incidents',
+  ['CPR and defibrillators', ['Not breathing normally? Call 999, put the phone on speaker, and start compressions: middle of the chest, 5 to 6 cm down, 100 to 120 a minute.', 'Anyone may use a public defibrillator. It tells you what to do, and shocks only if it is needed. Keep clear while it checks.', 'DVSA has added questions on this to the test in 2026.', 'pic:p-cprok', 'pic:p-pads']],
+  ['Calling for help', ['Many newer cars have eCall: they ring 999 after a serious crash, or when you press SOS.', 'Marker posts, junction numbers and phone apps help to say where you are.']]);
+moreNotes('loading',
+  ['Loading a trailer', ['Heavy things low down and over the axle, with a little more weight at the front.', 'Nose weight is what the trailer puts on the tow ball. Keep within the limits for the car and the tow bar.', 'Know the height and width before you set off. Check the lights, tyres and breakaway cable.', 'pic:p-loadok', 'pic:p-loadback', 'pic:p-loadhigh']],
+  ['People, pets and fuel', ['One proper seat for each person.', 'Pets need fresh air, water, breaks, and something to hold them safely.', 'Carry fuel only in a container made for it.']]);
